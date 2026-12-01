@@ -528,7 +528,7 @@ const nodeSizeStyle = computed(() =>
 const { pointerHandlers, isDragging } = useNodePointerInteractions(
   () => nodeData
 )
-useNodeMouseCallbacks(() => nodeData.id, nodeRef)
+const { offerMouseDown } = useNodeMouseCallbacks(() => nodeData.id, nodeRef)
 const badges = usePartitionedBadges(nodeData)
 
 // Handle right-click context menu
@@ -614,7 +614,8 @@ const handleResizePointerDown = (
   event: PointerEvent,
   corner: CompassCorners
 ) => {
-  if (event.button !== 0 || !canResizeNode.value) return
+  if (event.button !== 0 || offerMouseDown(event)) return
+  if (!canResizeNode.value) return
   if (!allowsNodeInteraction(canvasStore.canvas, resolveLGraphNode())) {
     forwardEventToCanvas(event)
     return
